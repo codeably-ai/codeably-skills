@@ -10,6 +10,8 @@ agentsmith-skills/
 │   ├── _masters/                   # Every skill agent-smith dispatches
 │   │   └── <master>/
 │   │       └── SKILL.md            # Required — frontmatter + body
+│   ├── _clients/                   # Skills a connected agent loads (never dispatched)
+│   │   └── <name>/SKILL.md         # name, description, version
 │   ├── concept-vocabulary.yaml     # Shared vocabulary for activation keys
 │   └── description-cap.txt         # The description cap both gates enforce
 ├── references/                     # Documents masters inline via {{ref:<slug>}}
@@ -49,6 +51,13 @@ Frontmatter each master declares:
 `scripts/validate-skills.sh` enforces the required fields, the name/directory
 match, the description cap and the principles templates. Run it before opening
 a PR — CI runs the same script.
+
+## Client skills
+
+`skills/_clients/<name>/SKILL.md` holds skills for an agent connected to codeably
+over MCP, such as `codeably-operator`. They carry `name` (the directory name), a
+single-line `description` under the cap, and `version`; agent-smith serves them
+as text at `GET /api/catalog/skills/<name>` and never runs or renders them.
 
 `principles/` is content, not a skill: `core.md` states intent with no mechanism
 words, and each `deltas/<language>.md` carries the language-specific Additions

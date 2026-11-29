@@ -37,6 +37,32 @@ trap 'rm -f "${TMP_DECLARED}" "${TMP_USED}"' EXIT
 
 fail() { echo "  ✗ $1" >&2; errors=$((errors + 1)); }
 
+# Description must be a non-empty single-line value, and its length must be
+# measured no matter how it is quoted — an unquoted or block-scalar value
+# slipping past the length check re-opens the v3.16.0 silent-drop hole.
+check_description() {
+  local dir_name="$1" frontmatter="$2" why="$3" desc_line desc len
+  desc_line="$(grep -E '^description:' <<<"${frontmatter}" | head -1 || true)"
+  [[ -n "${desc_line}" ]] || return 0
+  desc="$(sed -E 's/^description:[[:space:]]*//; s/[[:space:]]+$//' <<<"${desc_line}")"
+  if [[ "${desc}" == ">"* || "${desc}" == "|"* ]]; then
+    fail "${dir_name}: description uses a YAML block scalar; use a single-line quoted string so the cap can be checked"
+    return
+  fi
+  # Strip one pair of matching surrounding quotes (double or single).
+  if [[ "${desc}" == \"*\" && ${#desc} -ge 2 ]]; then
+    desc="${desc:1:${#desc}-2}"
+  elif [[ "${desc}" == \'*\' && ${#desc} -ge 2 ]]; then
+    desc="${desc:1:${#desc}-2}"
+  fi
+  len=${#desc}
+  if (( len == 0 )); then
+    fail "${dir_name}: description is empty"
+  elif (( len > DESC_CAP )); then
+    fail "${dir_name}: description is ${len} chars (cap ${DESC_CAP}; ${why})"
+  fi
+}
+
 for skill_md in "${MASTERS_DIR}"/*/SKILL.md; do
   dir="$(dirname "${skill_md}")"
   dir_name="$(basename "${dir}")"
@@ -56,29 +82,7 @@ for skill_md in "${MASTERS_DIR}"/*/SKILL.md; do
     fail "${dir_name}: name '${name}' does not match directory name"
   fi
 
-  # Description must be a non-empty single-line value, and its length must be
-  # measured no matter how it is quoted — an unquoted or block-scalar value
-  # slipping past the length check re-opens the v3.16.0 silent-drop hole.
-  desc_line="$(grep -E '^description:' <<<"${frontmatter}" | head -1 || true)"
-  if [[ -n "${desc_line}" ]]; then
-    desc="$(sed -E 's/^description:[[:space:]]*//; s/[[:space:]]+$//' <<<"${desc_line}")"
-    if [[ "${desc}" == ">"* || "${desc}" == "|"* ]]; then
-      fail "${dir_name}: description uses a YAML block scalar; use a single-line quoted string so the cap can be checked"
-    else
-      # Strip one pair of matching surrounding quotes (double or single).
-      if [[ "${desc}" == \"*\" && ${#desc} -ge 2 ]]; then
-        desc="${desc:1:${#desc}-2}"
-      elif [[ "${desc}" == \'*\' && ${#desc} -ge 2 ]]; then
-        desc="${desc:1:${#desc}-2}"
-      fi
-      len=${#desc}
-      if (( len == 0 )); then
-        fail "${dir_name}: description is empty"
-      elif (( len > DESC_CAP )); then
-        fail "${dir_name}: description is ${len} chars (cap ${DESC_CAP}; over it the loader hard-drops the master)"
-      fi
-    fi
-  fi
+  check_description "${dir_name}" "${frontmatter}" "over it the loader hard-drops the master"
 
   # p0316: masters that consume ticket / goal / document text must treat it as
   # untrusted input. coding-agent-master owns the never-comply contract; the
@@ -93,6 +97,35 @@ for skill_md in "${MASTERS_DIR}"/*/SKILL.md; do
         || fail "${dir_name}: missing untrusted-input note (p0316); it consumes ticket/goal/document text"
       ;;
   esac
+done
+
+# 2026-11-29-2615: client skills — skills an agent connected to codeably loads on demand
+# (Claude Code reads them from ~/.claude/skills/<name>/). agent-smith serves them as
+# text and never renders them, so a {Placeholder} would reach the reader literally.
+# The loader skips this underscore directory, so a client skill never runs as a master.
+CLIENTS_DIR="skills/_clients"
+for skill_md in "${CLIENTS_DIR}"/*/SKILL.md; do
+  [[ -f "${skill_md}" ]] || continue
+  dir_name="$(basename "$(dirname "${skill_md}")")"
+  echo "checking client ${dir_name}"
+  frontmatter="$(awk '/^---$/{c++; next} c==1{print} c==2{exit}' "${skill_md}")"
+  body="$(awk 'c==2{print} /^---$/{c++}' "${skill_md}")"
+
+  for field in name description version; do
+    grep -qE "^${field}:" <<<"${frontmatter}" \
+      || fail "${dir_name}: missing required frontmatter field '${field}'"
+  done
+
+  name="$(sed -nE 's/^name:[[:space:]]*"?([^"]*)"?[[:space:]]*$/\1/p' <<<"${frontmatter}" | head -1)"
+  if [[ -n "${name}" && "${name}" != "${dir_name}" ]]; then
+    fail "${dir_name}: name '${name}' does not match directory name"
+  fi
+
+  check_description "${dir_name}" "${frontmatter}" "a client lists every skill's description in its context"
+
+  placeholders="$(grep -oE '\{[A-Z][A-Za-z]*\}' <<<"${body}" | tr '\n' ' ' || true)"
+  [ -z "${placeholders// /}" ] \
+    || fail "${dir_name}: client skill contains template placeholder(s) ${placeholders}; a client skill is served as text, never rendered"
 done
 
 # p0313: every master DECLARES the template placeholders it consumes
@@ -439,4 +472,4 @@ if (( errors > 0 )); then
   exit 1
 fi
 
-echo "validate-skills: all masters OK, principles templates OK, source precedence OK"
+echo "validate-skills: all masters OK, client skills OK, principles templates OK, source precedence OK"
