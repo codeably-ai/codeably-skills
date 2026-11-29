@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.49.0](https://github.com/holgerleichsenring/agent-smith-skills/compare/v5.48.0...v5.49.0) (2026-11-29)
+
+
+### Features
+
+* codeably-operator client skill for the MCP servers ([#331](https://github.com/holgerleichsenring/agent-smith-skills/issues/331)) ([5a4a1d4](https://github.com/holgerleichsenring/agent-smith-skills/commit/5a4a1d4c4c66e6b413d6856f91897149774c6395))
+
 ## [5.48.0](https://github.com/holgerleichsenring/agent-smith-skills/compare/v5.47.0...v5.48.0) (2026-11-28)
 
 
