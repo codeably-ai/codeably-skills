@@ -35,6 +35,29 @@ jobs:
             || { echo "::error::the unlisted fixture skill was not reported"; exit 1; }
           grep -q "skills/_masters/security-master/SKILL.md says 'phase' on 10 line(s)" "$copy.log" \
             || { echo "::error::the grown allowlisted file was not reported"; exit 1; }
+      - name: The validator refuses a client skill over the cap or without a version (negative fixture)
+        # 2026-11-29-2615: the _clients checks, seen failing.
+        run: |
+          copy="$RUNNER_TEMP/client-skill-fixture"
+          rm -rf "$copy"
+          cp -R "$GITHUB_WORKSPACE" "$copy"
+          mkdir -p "$copy/skills/_clients/over-cap" "$copy/skills/_clients/no-version"
+          printf -- '---\nname: over-cap\ndescription: "%s"\nversion: 1.0.0\n---\nBody\n' "$(printf 'x%.0s' $(seq 201))" \
+            > "$copy/skills/_clients/over-cap/SKILL.md"
+          printf -- '---\nname: no-version\ndescription: "Short."\n---\nBody\n' > "$copy/skills/_clients/no-version/SKILL.md"
+          set +e
+          bash "$copy/scripts/validate-skills.sh" > "$copy.log" 2>&1
+          status=$?
+          set -e
+          cat "$copy.log"
+          if [ "$status" -eq 0 ]; then
+            echo "::error::validate-skills.sh passed on the client-skill fixture; it must fail"
+            exit 1
+          fi
+          grep -q "over-cap: description is 201 chars" "$copy.log" \
+            || { echo "::error::the over-cap client skill was not reported"; exit 1; }
+          grep -q "no-version: missing required frontmatter field 'version'" "$copy.log" \
+            || { echo "::error::the client skill without a version was not reported"; exit 1; }
 
   version-bump:
     # p0313: a changed master body with an unchanged version is invisible to every
