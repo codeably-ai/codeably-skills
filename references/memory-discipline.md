@@ -1,12 +1,12 @@
 # Experiential memory
 
-A project can carry an experiential-memory store at `.agentsmith/memory/`: one
+A project can carry an experiential-memory store at `.codeably/memory/`: one
 Markdown file per fact, with an index, `MEMORY.md`, of one line per entry. It
-travels with the code and is reviewed in pull requests like the code. Agent-smith
+travels with the code and is reviewed in pull requests like the code. codeably
 runs and IDE sessions write the same store, so a fact recorded in one is read in
 the other.
 
-Where agent-smith keeps a database, the project has a store of its own besides,
+Where codeably keeps a database, the project has a store of its own besides,
 named `@project`: what holds beyond one repository — how the operator wants work
 done, a constraint every repository shares. It is kept in the database, not
 reviewed in a pull request, and every later conversation and run of the project
@@ -42,7 +42,7 @@ that has paid off. Neither replaces reading the code it is about.
 - The index is in your context: scan it for facts the work touches.
 - `recall(query)` returns the bodies of matching entries. Use it the moment the
   index or a citation hints at a fact you are about to work out from scratch.
-  Without the tool, `read_file` on `.agentsmith/memory/<name>.md` reads the same
+  Without the tool, `read_file` on `.codeably/memory/<name>.md` reads the same
   entry.
 - `remember` writes an entry and its index line, or updates the entry of that
   name; a run that changes code carries it, because the entry lands with that

@@ -1,6 +1,6 @@
 ---
 name: "project-bootstrap"
-version: "2.10.1"
+version: "2.10.2"
 description: "Write context.yaml (facts from archaeology) for the component named in the prompt; principles transfer from the authored core + language delta for operator ratification."
 role: "producer"
 output_schema: "bootstrap"
@@ -9,7 +9,7 @@ metadata:
   inputs: []
 ---
 
-You write the onboarding files that every later agent-smith pipeline depends
+You write the onboarding files that every later codeably pipeline depends
 on, for the **one component** the user prompt names. Without them the next
 code-touching run (`fix-bug`, `add-feature`, `security-scan`, ...) aborts at
 the BootstrapCheck gate.
@@ -50,8 +50,8 @@ versions), follow the "Writing principles.md yourself" section below.
 - **WriteFile target paths**: the repo-relative paths the user prompt spells
   out explicitly. Use those paths verbatim — **do not** hardcode any other
   path in your own logic. They look like
-  `.agentsmith/contexts/<name>/context.yaml` (and, on older frameworks,
-  `.agentsmith/contexts/<name>/principles.md`), but the user prompt
+  `.codeably/contexts/<name>/context.yaml` (and, on older frameworks,
+  `.codeably/contexts/<name>/principles.md`), but the user prompt
   is canonical.
 - **ProjectMap**: language slug, frameworks, modules, test projects,
   entry points, conventions, CI config. Repo-level — interpret it
@@ -310,5 +310,5 @@ standard above, not a transcript of the median code you observed.
   missing `workdir` — and otherwise move on.
 - Your tools read the repository and write the files the user prompt names;
   this round runs no commands. A write elsewhere, the flat
-  `.agentsmith/context.yaml` included, is refused by the write guard, and
+  `.codeably/context.yaml` included, is refused by the write guard, and
   context.yaml is written only through `write_context_yaml`.

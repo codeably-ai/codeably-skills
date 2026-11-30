@@ -2,7 +2,7 @@
 name: coding-agent-master
 description: "Master loop body for coding pipelines. Leads one spec: a sub-agent builds it, a fresh one reviews it, work goes back until it holds, then a markdown report with follow-ups."
 role: master
-version: "3.8.0"
+version: "3.8.1"
 metadata:
   inputs: [CodeMapSection, CodingPrinciples, ExpectationSection, MemoryIndexSection, PlanSection, ProgressLedgerSection, ProjectContextSection, RepoNames, SpecSection]
 ---
@@ -61,7 +61,7 @@ For the form of the code:
 
 Web pages and Figma links are read with `web_fetch` (a Figma link with its node-id goes through the project's
 Figma source); uploaded material sits under
-`<repo>/.agentsmith/reference/<setId>/` and a design mock beside the spec is the reviewer's file. File tools take
+`<repo>/.codeably/reference/<setId>/` and a design mock beside the spec is the reviewer's file. File tools take
 `<repo>/<path>`; `run_command` runs inside the repository you name, with repository-relative paths.
 
 ## Working the spec

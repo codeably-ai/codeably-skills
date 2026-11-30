@@ -20,7 +20,7 @@ coverage, evidence and honesty, not to think for you.
 ### Recorded dismissals — recall before you emit
 
 The target project may carry an experiential-memory store at
-`.agentsmith/memory/` — one Markdown fact per file, indexed by
+`.codeably/memory/` — one Markdown fact per file, indexed by
 `memory/MEMORY.md`. Prior assessments of this
 repository record their false-positive dismissals there as `feedback`
 memories. Each is a hint with a track record, never a rule: the index shows how

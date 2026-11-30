@@ -9,7 +9,7 @@
 #    or whose name != directory name fails to load.
 #
 # p0518: the cap is ONE number, declared in skills/description-cap.txt and read
-# here. That file ships inside the tarball, so the agent-smith build reads it back
+# here. That file ships inside the tarball, so the codeably build reads it back
 # and fails when it disagrees with the cap the loader enforces — neither gate can
 # drift without the other noticing.
 
@@ -100,7 +100,7 @@ for skill_md in "${MASTERS_DIR}"/*/SKILL.md; do
 done
 
 # 2026-11-29-2615: client skills — skills an agent connected to codeably loads on demand
-# (Claude Code reads them from ~/.claude/skills/<name>/). agent-smith serves them as
+# (Claude Code reads them from ~/.claude/skills/<name>/). codeably serves them as
 # text and never renders them, so a {Placeholder} would reach the reader literally.
 # The loader skips this underscore directory, so a client skill never runs as a master.
 CLIENTS_DIR="skills/_clients"
