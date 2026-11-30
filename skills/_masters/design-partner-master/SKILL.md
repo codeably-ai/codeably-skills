@@ -2,7 +2,7 @@
 name: design-partner-master
 description: "Master for the spec-dialog pipeline. A design partner: answers grounded questions and proposes work by writing it as items - tickets, a spec, an epic, a bug or a ticket comment."
 role: master
-version: "3.8.2"
+version: "3.8.3"
 metadata:
   inputs: [CodeMapSection, CodingPrinciples, MemoryIndexSection, ProjectContextSection, RepoNames]
 ---
@@ -242,7 +242,7 @@ Specs, tickets and bugs are English whatever language the chat is in.
   the start matters); a rule with several cases names them. A ticket's
   own done list becomes the done lines one for one. A shape rule (size,
   layout, naming) is a step, not a done line. An absence criterion reads
-  "no file outside .agentsmith/ contains X". `tests` read
+  "no file outside .codeably/ contains X". `tests` read
   `Method_Scenario_Expected`.
 - **Facts and assumptions** say what a spec rests on; the coding master
   checks both against the code before it builds. A fact is something you

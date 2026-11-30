@@ -5,7 +5,7 @@
 # number therefore marks a live failure, not a style preference.
 #
 # This file is the only declaration in this repository: scripts/validate-skills.sh
-# reads it, and it ships inside the release tarball so the agent-smith build reads
+# reads it, and it ships inside the release tarball so the codeably build reads
 # it back and fails when it disagrees with the cap that build enforces. Neither
 # gate can move without the other noticing.
 200

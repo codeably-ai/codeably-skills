@@ -1,6 +1,6 @@
 # Typed concept vocabulary referenced by SKILL activation positive keys.
 #
-# Schema (introduced in agent-smith p0125a):
+# Schema (introduced in codeably p0125a):
 #   concepts:
 #     - name: <identifier>             # required, unique across the file
 #       type: bool | int | enum         # required
@@ -321,17 +321,17 @@ concepts:
     writers: [CheckoutSourceHandler, TryCheckoutSourceHandler]
   - name: context_yaml_present
     type: bool
-    description: ".agentsmith/context.yaml is present in the working repo"
+    description: ".codeably/context.yaml is present in the working repo"
     writers: [BootstrapCheckHandler]
   - name: coding_principles_present
     type: bool
-    description: ".agentsmith/principles.md is present in the working repo"
+    description: ".codeably/principles.md is present in the working repo"
     writers: [BootstrapCheckHandler]
 
   # --- p0155: project_language is a free-form lowercase canonical slug owned
   # by the project-analyzer LLM (csharp / typescript / python / go / rust /
   # java / lua / generic / ...). The closed enum + ProjectLanguageMapper were
-  # retired in agent-smith p0155; adding a 5th language is now a skill PR
+  # retired in codeably p0155; adding a 5th language is now a skill PR
   # (drop a `{lang}-bootstrap` SKILL.md activating on `project_language = "{lang}"`),
   # not a C# PR. BootstrapDispatch fails loud with the observed slug + available
   # skill names on no-match.

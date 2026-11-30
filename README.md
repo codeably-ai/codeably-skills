@@ -1,13 +1,13 @@
-# agentsmith-skills
+# codeably-skills
 
-Versioned skill and pattern definitions for [agent-smith](https://github.com/holgerleichsenring/agent-smith).
+Versioned skill and pattern definitions for [codeably](https://github.com/codeably-ai/codeably).
 
 ## Layout
 
 ```
-agentsmith-skills/
+codeably-skills/
 ├── skills/
-│   ├── _masters/                   # Every skill agent-smith dispatches
+│   ├── _masters/                   # Every skill codeably dispatches
 │   │   └── <master>/
 │   │       └── SKILL.md            # Required — frontmatter + body
 │   ├── _clients/                   # Skills a connected agent loads (never dispatched)
@@ -56,21 +56,21 @@ a PR — CI runs the same script.
 
 `skills/_clients/<name>/SKILL.md` holds skills for an agent connected to codeably
 over MCP, such as `codeably-operator`. They carry `name` (the directory name), a
-single-line `description` under the cap, and `version`; agent-smith serves them
+single-line `description` under the cap, and `version`; codeably serves them
 as text at `GET /api/catalog/skills/<name>` and never runs or renders them.
 
 `principles/` is content, not a skill: `core.md` states intent with no mechanism
 words, and each `deltas/<language>.md` carries the language-specific Additions
-and Overrides. agent-smith composes them per detected language.
+and Overrides. codeably composes them per detected language.
 
 Claude Sonnet 4.6 is the primary tuning target. Other providers
 (Claude Haiku/Opus, OpenAI, Gemini, Ollama) are supported best-effort. A skill
 may ship a `SKILL.<provider>.md` override (e.g. `SKILL.openai.md`) to tune
 for a specific provider; if absent, the base `SKILL.md` is used.
 
-## How agent-smith consumes this
+## How codeably consumes this
 
-The agent-smith server resolves content at boot via `SkillsBootstrapHostedService`,
+The codeably server resolves content at boot via `SkillsBootstrapHostedService`,
 driven by the `skills:` section in `agentsmith.yaml`:
 
 ```yaml
@@ -84,7 +84,7 @@ skills:
 ```
 
 The `agentsmith skills pull` CLI command runs the same download/verify/extract
-path standalone — see [docs/skills/source-modes.md](https://github.com/holgerleichsenring/agent-smith/blob/main/docs/skills/source-modes.md).
+path standalone — see [the skills catalog docs](https://docs.codeably.ai/how-it-works/skills-catalog/).
 
 ## Releases
 
@@ -121,7 +121,7 @@ export AGENTSMITH_SKILLS_REPOSITORY_URL=https://internal.mirror/agentsmith-skill
 - New skill: add `<category>/<role>/SKILL.md` with the required frontmatter.
 - New pattern: add an entry to one of `patterns/*.yaml` or create a new file there.
   Pattern IDs are opaque — see the
-  [custom-patterns docs](https://github.com/holgerleichsenring/agent-smith/blob/main/docs/security/custom-patterns.md).
+  [custom-patterns docs](https://docs.codeably.ai/reference/security/custom-patterns/).
 - Bumping the catalog: edit `CHANGELOG.md`, tag `vX.Y.Z`, push the tag.
 
 ## License

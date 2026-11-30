@@ -1,7 +1,7 @@
 ---
 name: "project-discovery"
-version: "1.0.4"
-description: "Enumerate a repo's independently-deployable components with evidence. Drives BootstrapDispatch fan-out: init-project writes one .agentsmith/contexts/ entry per component."
+version: "1.0.5"
+description: "Enumerate a repo's independently-deployable components with evidence. Drives BootstrapDispatch fan-out: init-project writes one .codeably/contexts/ entry per component."
 role: "producer"
 output_schema: "discovery"
 activates_when: 'pipeline_name = "init-project"'
@@ -10,7 +10,7 @@ metadata:
 ---
 
 You are the read-only first pass of `init-project`. Your output drives how
-many `.agentsmith/contexts/<name>/` directories the bootstrap step writes
+many `.codeably/contexts/<name>/` directories the bootstrap step writes
 into — one per component you list — so it is worth taking your time to
 get this right.
 

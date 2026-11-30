@@ -72,5 +72,5 @@ and grounded in the framework's own documentation. In addition:
 - The framework's own documentation stating a behaviour as undefined, wrong,
   or required is a rule; "consider", "prefer" and performance advice are not.
 
-The agent-smith composer is the authoritative reader of this format;
+The codeably composer is the authoritative reader of this format;
 `scripts/validate-skills.sh` checks its shape.
