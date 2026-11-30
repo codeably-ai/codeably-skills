@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.50.0](https://github.com/codeably-ai/codeably-skills/compare/v5.49.0...v5.50.0) (2026-11-30)
+
+
+### Features
+
+* masters name .codeably/ as the methodology directory; the product is codeably ([#333](https://github.com/codeably-ai/codeably-skills/issues/333)) ([ac9e42e](https://github.com/codeably-ai/codeably-skills/commit/ac9e42eb4188ce917cc65b68d91adfa7111d835d))
+
 ## [5.49.0](https://github.com/holgerleichsenring/agent-smith-skills/compare/v5.48.0...v5.49.0) (2026-11-29)
 
 
