@@ -26,7 +26,7 @@ framework that several languages share.
 ````markdown
 # <Language> Delta
 
-<!-- agentsmith:principles-delta <slug> v1 -->
+<!-- codeably:principles-delta <slug> v1 -->
 
 ## Additions
 

@@ -1,6 +1,6 @@
 # Rust Delta
 
-<!-- agentsmith:principles-delta rust v1 -->
+<!-- codeably:principles-delta rust v1 -->
 
 ## Additions
 
@@ -21,7 +21,7 @@
   one line, as rustfmt keeps it) —
   extract when reached. The Limits section states it as data. Cohesion is measured per module, not per type.
   Source: measured — the p95 of tokio (33), ripgrep (42) and serde (41),
-  `#[cfg(test)]` modules excluded, ratified 2026-10-06 (agent-smith decisions/2026-10-03-24d4.yaml). clippy's
+  `#[cfg(test)]` modules excluded, ratified 2026-10-06 (codeably decisions/2026-10-03-24d4.yaml). clippy's
   `too_many_lines` (100 code lines) is allowed by default.
 
 ### Abstractions and composition

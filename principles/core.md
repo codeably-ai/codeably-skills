@@ -1,6 +1,6 @@
 # Universal Coding Principles (Core)
 
-<!-- agentsmith:principles-core v1 -->
+<!-- codeably:principles-core v1 -->
 
 These principles are authored gold. They are authoritative: code moves toward
 them — they are never inferred from the code that happens to exist. They state

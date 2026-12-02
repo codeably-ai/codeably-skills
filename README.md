@@ -71,28 +71,28 @@ for a specific provider; if absent, the base `SKILL.md` is used.
 ## How codeably consumes this
 
 The codeably server resolves content at boot via `SkillsBootstrapHostedService`,
-driven by the `skills:` section in `agentsmith.yaml`:
+driven by the `skills:` section in `codeably.yml`:
 
 ```yaml
 skills:
   source: default      # default | path | url
   version: v1.0.0      # default-source: which release to pull
-  cacheDir: /var/lib/agentsmith/skills  # where to extract
+  cache_dir: /var/lib/agentsmith/skills  # where to extract (unset: $HOME/.cache/agentsmith/skills)
   # path: /opt/skills          # path source: pre-mounted directory
   # url: https://...           # url source: explicit tarball URL
   # sha256: <hex>              # url source: SHA256 verification
 ```
 
-The `agentsmith skills pull` CLI command runs the same download/verify/extract
+The `codeably skills pull` CLI command runs the same download/verify/extract
 path standalone — see [the skills catalog docs](https://docs.codeably.ai/how-it-works/skills-catalog/).
 
 ## Releases
 
 Each tag of the form `vX.Y.Z` produces:
 
-- `agentsmith-skills-vX.Y.Z.tar.gz` — deterministic tarball of `skills/` (and from
+- `codeably-skills-vX.Y.Z.tar.gz` — deterministic tarball of `skills/` (and from
   v2.0.0 onwards, also `patterns/`)
-- `agentsmith-skills-vX.Y.Z.tar.gz.sha256` — SHA256 sidecar
+- `codeably-skills-vX.Y.Z.tar.gz.sha256` — SHA256 sidecar
 
 The tarball is reproducible: any rebuild of the same commit produces a byte-equal
 archive. See [scripts/package.sh](scripts/package.sh).
@@ -104,16 +104,16 @@ The `edge` tag tracks `main` and is republished on every push.
 Pre-download a release in a connected environment, then point the server at it:
 
 ```bash
-agentsmith skills pull --version v1.0.0 --output /var/lib/agentsmith/skills
+codeably skills pull --version v1.0.0 --output /var/lib/agentsmith/skills
 # or in airgap, copy the tarball + sha256 across the boundary, then:
-agentsmith skills pull --url file:///path/to/agentsmith-skills-v1.0.0.tar.gz \
-                      --sha256 $(cat agentsmith-skills-v1.0.0.tar.gz.sha256)
+codeably skills pull --url file:///path/to/codeably-skills-v1.0.0.tar.gz \
+                    --sha256 $(cat codeably-skills-v1.0.0.tar.gz.sha256)
 ```
 
 Or override the default repository URL without changing config:
 
 ```bash
-export AGENTSMITH_SKILLS_REPOSITORY_URL=https://internal.mirror/agentsmith-skills
+export CODEABLY_SKILLS_REPOSITORY_URL=https://internal.mirror/codeably-skills
 ```
 
 ## Contributing

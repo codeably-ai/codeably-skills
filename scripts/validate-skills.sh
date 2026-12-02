@@ -316,7 +316,7 @@ for overlay in "${PRINCIPLES_DIR}"/frameworks/*.md; do
   if grep -q '^## Limits' "${overlay}"; then
     fail "principles: frameworks/${overlay_name}.md carries '## Limits'; overlays carry no limits"
   fi
-  grep -q "^<!-- agentsmith:principles-overlay ${overlay_name} v1 -->" "${overlay}" \
+  grep -q "^<!-- codeably:principles-overlay ${overlay_name} v1 -->" "${overlay}" \
     || fail "principles: frameworks/${overlay_name}.md missing its marker line"
   for section in '^## Detection' '^## Rules' '^### All languages' '^## Artefacts'; do
     grep -q "${section}" "${overlay}" \
