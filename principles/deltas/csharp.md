@@ -1,6 +1,6 @@
 # .NET / C# Delta
 
-<!-- agentsmith:principles-delta csharp v1 -->
+<!-- codeably:principles-delta csharp v1 -->
 
 ## Additions
 
@@ -11,7 +11,7 @@
   extract helper methods when reached. The Limits section states it as data.
   Source: measured — the p95 of CleanArchitecture (39), efcore (56) and
   aspire (70), tests and generated code excluded, ratified 2026-10-06
-  (agent-smith decisions/2026-10-03-24d4.yaml). No C# tool enables a method-length rule by default.
+  (codeably decisions/2026-10-03-24d4.yaml). No C# tool enables a method-length rule by default.
 - No class line limit is set: no C# source states one as a rule, and the
   same reference repositories' p95 ranges from 78 to 697 lines. Split by
   responsibility, as the core requires.

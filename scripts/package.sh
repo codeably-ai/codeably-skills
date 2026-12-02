@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Builds a deterministic tarball of the skill catalog.
-# Output: agentsmith-skills-${VERSION}.tar.gz + .sha256 sidecar
+# Output: codeably-skills-${VERSION}.tar.gz + .sha256 sidecar
 #
 # Determinism contract:
 #  - sorted file order
@@ -26,7 +26,7 @@ VERSION="${1:-${GITHUB_REF_NAME:-edge}}"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_ROOT}/dist}"
 mkdir -p "${OUTPUT_DIR}"
 
-ARCHIVE_NAME="agentsmith-skills-${VERSION}.tar.gz"
+ARCHIVE_NAME="codeably-skills-${VERSION}.tar.gz"
 ARCHIVE_PATH="${OUTPUT_DIR}/${ARCHIVE_NAME}"
 
 # Source directories included in the release. Sorted so the manifest is stable.

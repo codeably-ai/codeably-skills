@@ -51,13 +51,13 @@ jobs:
       - name: Verify SHA256 sidecar
         run: |
           cd dist
-          sha256sum -c "agentsmith-skills-${{ needs.release-please.outputs.tag_name }}.tar.gz.sha256"
+          sha256sum -c "codeably-skills-${{ needs.release-please.outputs.tag_name }}.tar.gz.sha256"
 
       - name: Upload assets to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ needs.release-please.outputs.tag_name }}" \
-            "dist/agentsmith-skills-${{ needs.release-please.outputs.tag_name }}.tar.gz" \
-            "dist/agentsmith-skills-${{ needs.release-please.outputs.tag_name }}.tar.gz.sha256" \
+            "dist/codeably-skills-${{ needs.release-please.outputs.tag_name }}.tar.gz" \
+            "dist/codeably-skills-${{ needs.release-please.outputs.tag_name }}.tar.gz.sha256" \
             --clobber

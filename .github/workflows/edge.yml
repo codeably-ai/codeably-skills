@@ -22,7 +22,7 @@ jobs:
       - name: Verify SHA256 sidecar
         run: |
           cd dist
-          sha256sum -c agentsmith-skills-edge.tar.gz.sha256
+          sha256sum -c codeably-skills-edge.tar.gz.sha256
 
       - name: Update edge release
         uses: softprops/action-gh-release@v2
@@ -31,9 +31,9 @@ jobs:
           name: edge
           prerelease: true
           body: |
-            Rolling edge build of `agentsmith-skills`.
+            Rolling edge build of `codeably-skills`.
             Tracks `main` — replaced on every push. Not version-pinned.
             For production, use a `vX.Y.Z` tag instead.
           files: |
-            dist/agentsmith-skills-edge.tar.gz
-            dist/agentsmith-skills-edge.tar.gz.sha256
+            dist/codeably-skills-edge.tar.gz
+            dist/codeably-skills-edge.tar.gz.sha256

@@ -20,7 +20,7 @@ the slug, lowercase.
 ````markdown
 # <Framework> Overlay
 
-<!-- agentsmith:principles-overlay <slug> v1 -->
+<!-- codeably:principles-overlay <slug> v1 -->
 
 ## Detection
 

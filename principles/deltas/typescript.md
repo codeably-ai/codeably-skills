@@ -1,6 +1,6 @@
 # TypeScript Delta
 
-<!-- agentsmith:principles-delta typescript v1 -->
+<!-- codeably:principles-delta typescript v1 -->
 
 ## Additions
 
