@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.51.0](https://github.com/codeably-ai/codeably-skills/compare/v5.50.0...v5.51.0) (2026-12-02)
+
+
+### Features
+
+* codeably names — release asset codeably-skills-*, principles markers, README ([#335](https://github.com/codeably-ai/codeably-skills/issues/335)) ([ed3ff52](https://github.com/codeably-ai/codeably-skills/commit/ed3ff529c6dc74de711a1c4fbceed9320382c3f3))
+
 ## [5.50.0](https://github.com/codeably-ai/codeably-skills/compare/v5.49.0...v5.50.0) (2026-11-30)
 
 
