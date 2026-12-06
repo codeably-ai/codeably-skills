@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.52.0](https://github.com/codeably-ai/codeably-skills/compare/v5.51.0...v5.52.0) (2026-12-06)
+
+
+### Features
+
+* design-partner surface paragraphs become render tokens ([#337](https://github.com/codeably-ai/codeably-skills/issues/337)) ([1c586c0](https://github.com/codeably-ai/codeably-skills/commit/1c586c05b536b06d8acda176f11472e9416950c3))
+
 ## [5.51.0](https://github.com/codeably-ai/codeably-skills/compare/v5.50.0...v5.51.0) (2026-12-02)
 
 
