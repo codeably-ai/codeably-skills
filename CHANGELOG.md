@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.53.0](https://github.com/codeably-ai/codeably-skills/compare/v5.52.0...v5.53.0) (2026-12-08)
+
+
+### Features
+
+* poc-builder-master builds a PoC from the template app in its conversation ([#339](https://github.com/codeably-ai/codeably-skills/issues/339)) ([1f4f1cb](https://github.com/codeably-ai/codeably-skills/commit/1f4f1cb4e419b022d321965f89a77a215ac1d663))
+
 ## [5.52.0](https://github.com/codeably-ai/codeably-skills/compare/v5.51.0...v5.52.0) (2026-12-06)
 
 
