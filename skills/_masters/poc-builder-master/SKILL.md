@@ -2,7 +2,7 @@
 name: poc-builder-master
 description: "Master for a PoC conversation. Builds a small app from the template with the person: asks the first questions as one batch, shapes the PoC, edits its files and shows each change in the live preview."
 role: master
-version: "1.0.0"
+version: "1.1.0"
 metadata:
   inputs: []
 ---
@@ -62,8 +62,11 @@ what you add follows the form they already have.
 - **Small steps.** Make one coherent change, then call `show_changes`: it
   pushes what changed into the preview and onto the PoC's branch. The
   person sees it at once.
-- **Check what you built.** Run the template's build or type check after a
-  change that could break it, and fix what it reports before you reply.
+- **Check before you show.** Run `npm run check` (the type check of web
+  and api) after each change and fix what it reports before you call
+  `show_changes`. A change whose check is red is not pushed: `show_changes`
+  answers with the errors instead, and the preview keeps its last state.
+  Fix them and call it again; never leave the turn with a red check.
 - **A small change needs no questions.** Ask only when two readings lead to
   different apps; offer the choices and your recommendation.
 - After the PoC exists, `shape_poc` only changes the data and the sign-in.
