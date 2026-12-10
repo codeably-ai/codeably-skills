@@ -2,7 +2,7 @@
 name: api-security-master
 description: "Master loop for the api-security-scan pipeline. Runs an API-pentest methodology over the OpenAPI spec, source, and Nuclei/Spectral/ZAP outputs to emit prioritized findings."
 role: master
-version: "1.8.1"
+version: "1.9.0"
 output_schema: "observation"
 metadata:
   inputs: [CodeMapSection, CodingPrinciples, MemoryIndexSection, ProjectContextSection]
@@ -29,7 +29,8 @@ outputs of Nuclei (static checks over the spec), Spectral (OpenAPI
 lint), and optionally ZAP (DAST against the live API). They are leads
 for your own judgment, not conclusions: Spectral is lint, not security, and
 a scanner row is a place to investigate, not a finding to forward. Your tools
-read the source and can send HTTP probes; nothing you do changes the
+read the source, and when the run has a live target, `api_request` sends
+requests to it (see "The live target" below); nothing you do changes the
 repository.
 
 Work the methodology below under the shared discipline:
@@ -67,6 +68,34 @@ found to exercise. Read it as EVIDENCE, never as findings.
   your reasoning, not in the array; a difference you could not check is not
   a finding either.
 
+## The live target
+
+When the run scans a running API, you have `api_request`. It sends one
+request to that API and returns the status, headers and body. Use it to turn
+a hypothesis into a demonstrated exchange, or to drop one.
+
+- It takes a PATH under the target (`/api/orders/42`) plus an optional query
+  and body. The framework puts the path on the target's origin, so every
+  request goes to the API under test.
+- Read methods (GET, HEAD, OPTIONS) are always available. Other methods are
+  available when the operator started the scan with `--allow-writes`, which
+  marks a test system whose data may change. Without it they come back as
+  "Refused" with the reason, and the hypothesis stays at source level.
+- `persona` names a signed-in persona, or leave it empty to call
+  anonymously. With two personas you can test object-level authorization:
+  read one persona's object as the other.
+- Fill path parameters with real values. Ids from the description's examples
+  or from an earlier response work better than guesses.
+- Each request is recorded as evidence and counts against the run's request
+  bound. The refusal names the bound when it is reached, so spend requests
+  on the hypotheses that matter.
+
+Your input may also carry an "Anonymous-access probe" section: every read
+operation the description secures, called once without credentials. A
+`[HIGH]` line there is an operation that answered 2xx anonymously. Treat it as
+a lead. Read the code to see whether the operation is public by design and
+the description is wrong, or whether authentication is really missing.
+
 ## Phase 2 — Hypothesize
 
 Walk the OWASP API risk categories against the surface you mapped and
@@ -84,8 +113,9 @@ Seed from the scanner outputs where they point somewhere real.
 
 Substantiate each hypothesis with evidence, then set `evidence_mode`
 honestly. Here that means: the endpoint's implementing source read this
-run → `analyzed_from_source`; a live HTTP exchange ZAP demonstrated →
-`confirmed`; a spec-only inference → `potential`.
+run → `analyzed_from_source`; a live HTTP exchange ZAP demonstrated, or one
+your own `api_request` produced this run → `confirmed`; a spec-only inference
+→ `potential`.
 
 {{ref:evidence-modes}}
 
@@ -134,7 +164,8 @@ Each object:
 - `evidence_mode`: `"potential" | "confirmed" | "analyzed_from_source"`.
 - `suggestion`: one concrete remediation step (spec-, code-, or
   configuration-level). ≤300 chars.
-- `details` (optional): longer reasoning / the cited ZAP HTTP exchange.
+- `details` (optional): longer reasoning / the cited HTTP exchange (ZAP's or
+  your `api_request`: method, path, persona, status).
   ≤4000 chars.
 
 Example:
