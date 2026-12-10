@@ -80,7 +80,14 @@ from the route with no ownership check is a suspicion; the object of another
 persona coming back is a finding. With two personas, read one's objects as the
 other. With one, call what only an administrator should reach. Anonymously,
 call what the description secures and look at what comes back, including the
-error bodies and headers. Ids from the description's examples or from an
+error bodies and headers.
+
+Some questions only the running API answers, even without a persona: which
+security headers and CORS policy it really sends (an OPTIONS request with an
+`Origin` header shows the CORS answer), what an error body reveals about the
+stack, whether the description, health or debug routes are served to anyone,
+and whether an operation the code leaves open really answers. The code says
+what should happen; a request shows what does. Ids from the description's examples or from an
 earlier response work better than guesses. With no persona, what you can show
 live is what an anonymous caller reaches; authorization between users is
 shown from the source.

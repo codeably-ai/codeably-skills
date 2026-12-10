@@ -97,6 +97,11 @@ already rotated; a vulnerable dependency this code never reaches; a check
 enforced upstream in a filter, gateway or base class you have not read. Drop
 what you cannot stand behind and say why in one line with `log_decision`.
 
+A scanner fact you judge real is the scanner's finding: restating it adds
+nothing, and raising its severity needs code you read that shows more impact
+than the scanner saw. A suspicion you could anchor in no file you read is not
+a finding; report it as `potential` only when its impact is unambiguous.
+
 {{ref:recorded-dismissals}}
 
 `evidence_mode` says how you know. Here: source you read this run →

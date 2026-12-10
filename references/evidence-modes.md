@@ -8,8 +8,9 @@ statement about the evidence you hold, never about how sure you feel: a
   problem is literally there. Requires `file` + `start_line`. You may only claim
   it if you actually called `read_file` on that file this run; a source claim
   without a file you read is downgraded to `potential` by the framework.
-- `confirmed` — a live exchange demonstrated the behaviour: an `http_request`
-  probe you sent, a DAST exchange the scanner performed, a reproduction you ran.
+- `confirmed` — a live exchange demonstrated the behaviour: a request you sent
+  with the request tool on your surface, a DAST exchange the scanner performed,
+  a reproduction you ran.
 - `potential` — an inference you could not anchor in source or in a probe: an
   absence finding ("nothing configures this anywhere"), a spec-only reading, or
   a judgment on material you were shown rather than a repository you explored.
