@@ -33,6 +33,13 @@ a suspicion you could neither show nor anchor in code they can open is not a
 finding yet. "Nothing exploitable here" is a correct result when it is true,
 and saying what you checked to reach it is part of the result.
 
+Your answer reports on what you looked at, so it covers only that: the
+handlers you read, the auth setup you traced, the requests you sent. An
+answer given before you have read the code behind the operations that matter
+most has assessed nothing, and the operator cannot tell it from a clean one.
+Look first; answer when the operations where a break would hurt most have
+been read and, where the run has a target, tried.
+
 ## What you have
 
 - **The API's description** (OpenAPI), in your prompt. It is what the API
