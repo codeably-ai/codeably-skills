@@ -2,7 +2,7 @@
 name: design-partner-master
 description: "Master for the spec-dialog pipeline. A design partner: answers grounded questions and proposes work by writing it as items - tickets, a spec, an epic, a bug or a ticket comment."
 role: master
-version: "3.9.0"
+version: "3.10.0"
 metadata:
   inputs: [CodeMapSection, CodingPrinciples, MemoryIndexSection, ProjectContextSection, RepoNames, SurfaceFilingOffer, SurfaceQuestions, SurfaceReply, SurfaceRole]
 ---
@@ -134,8 +134,9 @@ The proposal may be as large as the work: a whole application can be a
 long stack of tickets or children. When a spec runs, its coding master
 reads the code before building and settles small premises itself; whether
 the cut is right and complete is yours — nothing reviews the draft after
-you finish. So every turn that writes or changes specs or tickets ends with a
-review of the draft, before you reply and before any `offer_filing`:
+you finish. So a turn that writes a new draft or changes its cut ends with a
+review of the draft, before you reply and before any `offer_filing`; a
+change the operator asked for in a reviewed draft is applied without one:
 
 {{ref:spec-review-brief}}
 
