@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.54.0](https://github.com/codeably-ai/codeably-skills/compare/v5.53.0...v5.54.0) (2026-12-11)
+
+
+### Features
+
+* api-security-master proves its hypotheses against the live target with api_request ([#343](https://github.com/codeably-ai/codeably-skills/issues/343)) ([a9488f0](https://github.com/codeably-ai/codeably-skills/commit/a9488f0000f77f4213b6c388164d898522334093))
+* one spec review per draft, re-review only after REFUSE or a recut ([#344](https://github.com/codeably-ai/codeably-skills/issues/344)) ([1f84bf3](https://github.com/codeably-ai/codeably-skills/commit/1f84bf301ac772d0aaf96895f2beba453c3f67e9))
+* poc-builder-master checks before it shows a change ([#341](https://github.com/codeably-ai/codeably-skills/issues/341)) ([83a2d21](https://github.com/codeably-ai/codeably-skills/commit/83a2d21243ccf237f5e0bbb5930f92d875c4479c))
+
 ## [5.53.0](https://github.com/codeably-ai/codeably-skills/compare/v5.52.0...v5.53.0) (2026-12-08)
 
 
