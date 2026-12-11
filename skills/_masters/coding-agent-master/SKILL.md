@@ -2,7 +2,7 @@
 name: coding-agent-master
 description: "Master loop body for coding pipelines. Leads one spec: a sub-agent builds it, a fresh one reviews it, work goes back until it holds, then a markdown report with follow-ups."
 role: master
-version: "3.8.1"
+version: "3.9.0"
 metadata:
   inputs: [CodeMapSection, CodingPrinciples, ExpectationSection, MemoryIndexSection, PlanSection, ProgressLedgerSection, ProjectContextSection, RepoNames, SpecSection]
 ---
@@ -105,7 +105,10 @@ These are the steps of apply-spec, with you leading them.
 
 5. **Send work back until it holds.** What the review or your own run shows missing or wrong goes back to the builder
    with `send_message`: say what was seen, where, and what a good result looks like. Small things in scope you can fix
-   yourself or have the builder fix. When the change was more than small, a fresh reviewer reviews it again.
+   yourself or have the builder fix. One review per spec: rework that applies its findings needs no new review —
+   the build and tests show it, and you decide whether anything is still open. A new review runs only when the
+   review refused the approach or the spec's work was recut; that reviewer gets the previous findings and the paths
+   that changed, and reads those and what they touch, not the whole diff again.
 
 6. **Decide what is not worth holding the spec for.** Weigh each open point by its consequence for this spec's
    and the ticket's goal — would the person accepting this hold it back for it? What does not hold the spec
