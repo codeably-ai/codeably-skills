@@ -65,7 +65,8 @@ patterns:
     description: "Access to cloud instance metadata endpoint, commonly exploited in SSRF attacks"
 
   - id: internal-ip-access
-    regex: "(?:https?://)?(?:10\\.|172\\.(?:1[6-9]|2[0-9]|3[01])\\.|192\\.168\\.)"
+    # A whole RFC 1918 address, not a prefix: '10.' alone matched every decimal in SVG path data.
+    regex: "(?<![\\w.-])(?:10(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){3}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){2}|192\\.168(?:\\.(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)){2})(?![\\w.])"
     severity: medium
     confidence: 5
     cwe: CWE-918
