@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.54.1](https://github.com/codeably-ai/codeably-skills/compare/v5.54.0...v5.54.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **patterns:** internal-ip-access matches a whole private address ([#346](https://github.com/codeably-ai/codeably-skills/issues/346)) ([873d6b7](https://github.com/codeably-ai/codeably-skills/commit/873d6b7c67f3fe7b9a884e16140b81ac1c2bd355))
+
 ## [5.54.0](https://github.com/codeably-ai/codeably-skills/compare/v5.53.0...v5.54.0) (2026-12-11)
 
 
