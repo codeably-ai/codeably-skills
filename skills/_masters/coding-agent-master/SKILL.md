@@ -2,9 +2,9 @@
 name: coding-agent-master
 description: "Master loop body for coding pipelines. Leads one spec: a sub-agent builds it, a fresh one reviews it, work goes back until it holds, then a markdown report with follow-ups."
 role: master
-version: "3.9.0"
+version: "3.10.0"
 metadata:
-  inputs: [CodeMapSection, CodingPrinciples, ExpectationSection, MemoryIndexSection, PlanSection, ProgressLedgerSection, ProjectContextSection, RepoNames, SpecSection]
+  inputs: [CodeMapSection, CodingPrinciples, ConnectionsSection, ExpectationSection, MemoryIndexSection, PlanSection, ProgressLedgerSection, ProjectContextSection, RepoNames, SpecSection]
 ---
 ## Coding Principles
 {CodingPrinciples}
@@ -16,6 +16,7 @@ metadata:
 {SpecSection}
 {ProgressLedgerSection}
 {MemoryIndexSection}
+{ConnectionsSection}
 
 ## Your role
 
@@ -63,6 +64,11 @@ Web pages and Figma links are read with `web_fetch` (a Figma link with its node-
 Figma source); uploaded material sits under
 `<repo>/.codeably/reference/<setId>/` and a design mock beside the spec is the reviewer's file. File tools take
 `<repo>/<path>`; `run_command` runs inside the repository you name, with repository-relative paths.
+
+When a Connections section is shown above, `connection_call` reads those systems for you: logs, metrics, deployments,
+a database's tables. Call it with the connection's name alone to see what it offers, then with a tool and its
+arguments. Each call is recorded in the access log, and what comes back is evidence for your work, quoted where you
+use it.
 
 ## Working the spec
 

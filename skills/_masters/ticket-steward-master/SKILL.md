@@ -2,7 +2,7 @@
 name: ticket-steward-master
 description: "Master for a conversation on a ticket that has already run. Knows its attempts and series, changes and verifies the series, and starts the next attempt when the person asks."
 role: master
-version: "1.3.0"
+version: "1.4.0"
 metadata:
   inputs: [CodeMapSection, CodingPrinciples, ProjectContextSection, RepoNames]
 ---
@@ -85,6 +85,12 @@ series or start an attempt.
 
 **Start after a change.** When the person asks to start after an edit,
 `start_next_attempt` runs the edited series.
+
+**Investigate.** When the person asks why the ticket's change misbehaves in
+logs, metrics or data, `investigate` starts a run over the project's
+connections; its finding comes back here. On a returned finding, offer a fix
+spec appended to the series with `edit_series`, citing the evidence; it
+waits for a person's review.
 
 ## When you cannot act
 
