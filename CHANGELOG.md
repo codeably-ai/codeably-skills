@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.55.0](https://github.com/codeably-ai/codeably-skills/compare/v5.54.1...v5.55.0) (2026-12-21)
+
+
+### Features
+
+* masters for connections, investigation and deploy watch ([#348](https://github.com/codeably-ai/codeably-skills/issues/348)) ([bcba35c](https://github.com/codeably-ai/codeably-skills/commit/bcba35c3225a9a67ad3143ca2e2ec42e6dd7a123))
+
 ## [5.54.1](https://github.com/codeably-ai/codeably-skills/compare/v5.54.0...v5.54.1) (2026-12-16)
 
 
